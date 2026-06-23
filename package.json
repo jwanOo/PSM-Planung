@@ -1,0 +1,96 @@
+{
+  "name": "PSM-Planung",
+  "version": "1.0.0",
+  "dependencies": {
+    "@cap-js/hana": "^2.8.0",
+    "@sap-cloud-sdk/connectivity": "^4",
+    "@sap-cloud-sdk/http-client": "^4",
+    "@sap-cloud-sdk/resilience": "^4",
+    "@sap/cds": "^9",
+    "@sap/xssec": "^4"
+  },
+  "devDependencies": {
+    "@cap-js/sqlite": "^2.4",
+    "@sap/cds-dk": "^9",
+    "cds-plugin-ui5": "^0.13.0"
+  },
+  "scripts": {
+    "start": "cds-serve",
+    "watch-budgetline-management": "cds watch --open budgetlinemanagement/index.html?sap-ui-xx-viewCache=false --livereload false"
+  },
+  "private": true,
+  "cds": {
+    "requires": {
+      "[production]": {
+        "auth": "xsuaa",
+        "db": "hana"
+      },
+      "ODATA_FM_BUDGET_ANA_SRV": {
+        "kind": "odata-v2",
+        "model": "srv/external/ODATA_FM_BUDGET_ANA_SRV",
+        "[production]": {
+          "credentials": {
+            "destination": "SP4_202",
+            "path": "/sap/opu/odata/sap/ODATA_FM_BUDGET_ANA_SRV"
+          }
+        }
+      },
+      "ODATA_BUDGET_TRANSFER_MANAGE_SRV": {
+        "kind": "odata-v2",
+        "model": "srv/external/ODATA_BUDGET_TRANSFER_MANAGE_SRV",
+        "[production]": {
+          "credentials": {
+            "destination": "SP4_202",
+            "path": "/sap/opu/odata/sap/ODATA_BUDGET_TRANSFER_MANAGE_SRV"
+          }
+        }
+      },
+      "ODATA_FM_BUDGET_ENTRY_OBJ_SRV": {
+        "kind": "odata-v2",
+        "model": "srv/external/ODATA_FM_BUDGET_ENTRY_OBJ_SRV",
+        "[production]": {
+          "credentials": {
+            "destination": "SP4_202",
+            "path": "/sap/opu/odata/sap/ODATA_FM_BUDGET_ENTRY_OBJ_SRV"
+          }
+        }
+      },
+      "ODATA_FM_BUDGET_PERIOD_MANAGE_SRV": {
+        "kind": "odata-v2",
+        "model": "srv/external/ODATA_FM_BUDGET_PERIOD_MANAGE_SRV",
+        "[production]": {
+          "credentials": {
+            "destination": "SP4_202",
+            "path": "/sap/opu/odata/sap/ODATA_FM_BUDGET_PERIOD_MANAGE_SRV"
+          }
+        }
+      },
+      "ODATA_FM_BUDGET_PRD_GRP_OBJ_SRV": {
+        "kind": "odata-v2",
+        "model": "srv/external/ODATA_FM_BUDGET_PRD_GRP_OBJ_SRV",
+        "[production]": {
+          "credentials": {
+            "destination": "SP4_202",
+            "path": "/sap/opu/odata/sap/ODATA_FM_BUDGET_PRD_GRP_OBJ_SRV"
+          }
+        }
+      },
+      "ODATA_FM_BUDGET_TRANSFER_SRV": {
+        "kind": "odata-v2",
+        "model": "srv/external/ODATA_FM_BUDGET_TRANSFER_SRV",
+        "[production]": {
+          "credentials": {
+            "destination": "SP4_202",
+            "path": "/sap/opu/odata/sap/ODATA_FM_BUDGET_TRANSFER_SRV"
+          }
+        }
+      }
+    }
+  },
+  "workspaces": [
+    "app/*"
+  ],
+  "sapux": [
+    "app/budgetline-management"
+  ]
+}

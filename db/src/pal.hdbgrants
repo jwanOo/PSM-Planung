@@ -1,0 +1,14 @@
+{
+  "pal-grantor": {
+    "object_owner": {
+      "system_privileges": [
+        { "privileges": ["AFL__SYS_AFL_AFLPAL_EXECUTE_WITH_GRANT_OPTION"] }
+      ]
+    },
+    "application_user": {
+      "system_privileges": [
+        { "privileges": ["AFL__SYS_AFL_AFLPAL_EXECUTE"] }
+      ]
+    }
+  }
+}

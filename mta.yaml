@@ -1,0 +1,85 @@
+_schema-version: 3.3.0
+ID: PSM-Planung
+version: 1.0.0
+description: "PSM Budget Planning CAP Application"
+parameters:
+  enable-parallel-deployments: true
+build-parameters:
+  before-all:
+    - builder: custom
+      commands:
+        - npm install
+        - npx cds build --production
+modules:
+  - name: PSM-Planung-srv
+    type: nodejs
+    path: gen/srv
+    parameters:
+      instances: 1
+      buildpack: nodejs_buildpack
+    build-parameters:
+      builder: npm-ci
+    provides:
+      - name: srv-api
+        properties:
+          srv-url: ${default-url}
+    requires:
+      - name: PSM-Planung-auth
+      - name: PSM-Planung-db
+      - name: PSM-Planung-destination
+      - name: PSM-Planung-connectivity
+
+  - name: PSM-Planung-db-deployer
+    type: hdb
+    path: gen/db
+    parameters:
+      buildpack: nodejs_buildpack
+    requires:
+      - name: PSM-Planung-db
+      - name: pal-grantor
+
+resources:
+  - name: PSM-Planung-auth
+    type: org.cloudfoundry.managed-service
+    parameters:
+      service: xsuaa
+      service-plan: application
+      path: ./xs-security.json
+      config:
+        xsappname: PSM-Planung-${org}-${space}
+        tenant-mode: dedicated
+        oauth2-configuration:
+          credential-types:
+            - binding-secret
+            - x509
+
+  - name: pal-grantor
+    type: org.cloudfoundry.user-provided-service
+    parameters:
+      service-name: pal-grantor
+      tags:
+        - hana
+      skip-service-updates:
+        parameters: true
+        plan: true
+        tags: true
+
+  - name: PSM-Planung-db
+    type: com.sap.xs.hdi-container
+    parameters:
+      service: hana
+      service-plan: hdi-shared
+      config:
+        database_id: 78588bf5-a0bd-452f-9f18-ebf9a27cd1e4
+
+  - name: PSM-Planung-destination
+    type: org.cloudfoundry.managed-service
+    parameters:
+      service: destination
+      service-plan: lite
+
+  - name: PSM-Planung-connectivity
+    type: org.cloudfoundry.managed-service
+    parameters:
+      service: connectivity
+      service-plan: lite

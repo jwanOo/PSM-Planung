@@ -1,0 +1,59 @@
+const cds = require('@sap/cds');
+const { expect } = require('chai');
+
+describe('BudgetTransfer Service Tests', () => {
+  let srv;
+
+  before(async () => {
+    srv = await cds.connect.to('pSM_PlanungSrv');
+  });
+
+  it('should reject budget transfer when available budget is below transfer amount', async () => {
+    const budgetLineUUID = 'some-uuid'; // Assume this is a valid UUID for a line    const transferAmount = 1000.00; // Amount to transfer
+
+    // Step 1: Create a new draft for BudgetTransfer
+    const draftTransfer = await srv.run(POST('/service/pSM_Planung/BudgetTransfer'), {
+      uuid: 'new-transfer-uuid',
+      transferAmount,
+      Currency: 'USD',
+      reason: 'Test Transfer',
+      fromBudgetLine_uuid: budgetLineUUID,
+      toBudgetLine_uuid: 'another-budget-line-uuid'
+    });
+
+ expect(draftTransfer.status).to.be.oneOf([200, 201]);
+
+    // Step 2: Attempt to activate the draft transfer
+    try {
+      const activationResponse = await srv.run(POST(`/service/pSM_Planung/BudgetTransfer(uuid='new-transfer-uuid', IsActiveEntity=false)/pSM_PlanungSrv.draftActivate`));
+      expect(activationResponse.status).to.equal(400); // Expecting rejection due to insufficient budget
+    } catch (error) {
+(error.message).to.include('Insufficient budget');
+    }
+  });
+
+  it('should propagate backend errors from remote service', async () => {
+    const budgetLineUUID = 'some-uuid'; // Assume this is a valid UUID for a budget line
+    const transferAmount = 1000.00; // Amount to transfer
+
+    // Step 1: Create a new draft for BudgetTransfer
+    const draftTransfer = await srv.run(POST('/service/pSM_Planung/BudgetTransfer'), {
+ uuid: 'new-transfer-uuid',
+      transferAmount,
+      Currency: 'USD',
+      reason: 'Test Transfer',
+      fromBudgetLine_uuid: budgetLineUUID,
+      toBudgetLine_uuid: 'another-budget-line-uuid'
+    });
+
+    expect(draftTransfer.status).to.be.oneOf([200, 201]);
+
+    // Simulate backend error during activation
+    try {
+      const activationResponse = await srv.run(POST(`/service/pSM_Planung/BudgetTransfer(uuid='newuuid', IsActiveEntity=false)/pSM_PlanungSrv.draftActivate`));
+      expect(activationResponse.status).to.equal(500); // Expecting backend error
+    } catch (error) {
+      expect(error.message).to.include('Backend service error');
+    }
+  });
+});

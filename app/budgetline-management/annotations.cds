@@ -1,0 +1,1 @@
+using pSM_PlanungSrv as service from '../../srv/service';

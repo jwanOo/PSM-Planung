@@ -1,0 +1,14 @@
+{
+  "PAL_AUTO_EXPSMOOTH": {
+    "target": {
+      "schema": "_SYS_AFL",
+      "object": "PAL_AUTO_EXPSMOOTH"
+    }
+  },
+  "DUMMY": {
+    "target": {
+      "schema": "SYS",
+      "object": "DUMMY"
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+    "version": "0.2",
+    "floorplan": "FE_LROP",
+    "project": {
+        "name": "budgetline-management",
+        "targetFolder": "/home/user/projects/PSM-Planung",
+        "title": "Budget Lines",
+        "description": "Manage and review budget lines with filtering and detailed views",
+        "ui5Version": "1.136.0",
+        "localUI5Version": "1.82.2",
+        "sapux": true
+    },
+    "service": {
+        "servicePath": "/service/pSM_Planung/",
+        "capService": {
+            "projectPath": "/home/user/projects/PSM-Planung",
+            "serviceName": "pSM_PlanungSrv",
+            "serviceCdsPath": "srv/service"
+        }
+    },
+    "entityConfig": {
+        "mainEntity": {
+            "entityName": "BudgetLine"
+        },
+        "generateLROPAnnotations": true
+    },
+    "projectTemplateType": "LIST_REPORT_OBJECT_PAGE",
+    "telemetryData": {
+        "generationSourceName": "AI Headless",
+        "generationSourceVersion": "1.25.0"
+    }
+}
